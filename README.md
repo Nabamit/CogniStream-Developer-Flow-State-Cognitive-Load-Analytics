@@ -279,3 +279,28 @@ Potential future enhancements include:
 *Measure the Flow. Understand the Friction. Improve the Workflow.*
 
 </p>
+
+
+
+
+ most commonly refers to Franz Kafka (1883–1924), a German-speaking Czech-Jewish modernist writer famous for eerie, bureaucratic stories, and Apache Kafka, an open-source distributed event-streaming platform named after him.
+
+Franz Kafka (Author)
+
+• Basics: Born July 3, 1883 in Prague (then Austria-Hungary); worked as an insurance officer; died June 3, 1924 (age 40) from tuberculosis.
+• Notable works: The Metamorphosis, The Trial, The Castle, and Amerika (The Man Who Disappeared).
+• Legacy: Very little was published while he was alive; his friend Max Brod saved and published much of his work posthumously. His fiction gave rise to the adjective "Kafkaesque" for surreal, oppressive bureaucracy.
+• Read more: Franz Kafka - Wikipedia
+
+Apache Kafka (Software)
+
+• Basics: Created at LinkedIn and open-sourced in early 2011 (co-created by Jay Kreps, Neha Narkhede, and Jun Rao); now maintained under the Apache Software Foundation.
+• How it works: A distributed, append-only log-based messaging and stream-processing system that keeps partition-level ordering and lets consumers track offsets independently.
+• Recent milestones: Apache Kafka 4.0 (March 2025) removed ZooKeeper in favor of KRaft mode, and 4.4.0 released in October 2026.
+
+Other Wikipedia Entries
+
+• Films & media: Kafka (1991 mystery thriller directed by Steven Soderbergh), The Trial (1962), and Franz (2025 biographical film).
+• Disambiguation: See Kafka (disambiguation) - Wikipedia for other people, places, and fictional characters.
+Which Kafka are you digging into—Franz Kafka (literature/themes), Apache Kafka (architecture/use cases), or films—so I can pull the most relevant details?
+
