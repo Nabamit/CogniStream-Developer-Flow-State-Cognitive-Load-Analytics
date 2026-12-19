@@ -283,147 +283,62 @@ Potential future enhancements include:
 
 
 
-Layouts
-EJS does not have a dedicated layout or block-inheritance system. Instead, you compose pages from partials using includes, which is flexible enough to cover the common header/content/footer pattern.
+pd.set_option("display.float_format", lambda x: f"{x:,.2f}")
+display(df[numerical_cols].describe(percentiles=[0.25, 0.5, 0.75, 0.90, 0.99]))
+### Step 14 — `describe()` of Numerical Columns
+numerical_cols = ["awarded_amt", "tender_line_count"]
+categorical_cols = ["agency", "tender_detail_status", "supplier_name_clean", "financial_year", "award_quarter"]
+datetime_cols = ["award_date"]
+id_cols = ["tender_no"]
 
-Header and footer
-Wrap each page’s content between a shared header and footer:
+print("Numerical:  ", numerical_cols)
+print("Categorical:", categorical_cols)
+print("Datetime:   ", datetime_cols)
+print("ID columns: ", id_cols)
+### Step 13 — Split Columns: Numerical vs Categorical
+numerical_cols = ["awarded_amt", "tender_line_count"]
+categorical_cols = ["agency", "tender_detail_status", "supplier_name_clean", "financial_year", "award_quarter"]
+datetime_cols = ["award_date"]
+id_cols = ["tender_no"]
 
-<%# page.ejs %>
-<%- include('header'); -%>
+print("Numerical:  ", numerical_cols)
+print("Categorical:", categorical_cols)
+print("Datetime:   ", datetime_cols)
+print("ID columns: ", id_cols)
+numerical_cols = ["awarded_amt", "tender_line_count"]
+categorical_cols = ["agency", "tender_detail_status", "supplier_name_clean", "financial_year", "award_quarter"]
+datetime_cols = ["award_date"]
+id_cols = ["tender_no"]
 
-<h1><%= title %></h1>
-<p>This is the page body.</p>
+print("Numerical:  ", numerical_cols)
+print("Categorical:", categorical_cols)
+print("Datetime:   ", datetime_cols)
+print("ID columns: ", id_cols)
+### Step 10 — Audit & Flag Special Values (`awarded_amt = 0` & Split Tenders)
+* **Issue:** 643 rows have `awarded_amt = 0`, mostly `"Awarded to No Suppliers"`.
+* **Decision:** Keep all rows for accurate tender-outcome reporting, and add boolean/flag columns for easy Power BI / Tableau filtering.
+import re
 
-<%- include('footer'); -%>
+def clean_supplier_name(name):
+    if pd.isna(name):
+        return "UNKNOWN"
+    s = str(name).upper().strip()
+    s = re.sub(r"\s+", " ", s)                 # collapse multiple spaces
+    s = s.replace(".", "")                     # remove periods (PTE. LTD. -> PTE LTD)
+    s = re.sub(r",\s*$", "", s)                # remove trailing comma
+    return s.strip()
 
-<%# header.ejs %>
-<!DOCTYPE html>
-<html>
-  <head>
-    <title><%= title %></title>
-  </head>
-  <body>
+df["supplier_name_clean"] = df["supplier_name"].apply(clean_supplier_name)
 
-<%# footer.ejs %>
-  </body>
-</html>
+print(f"Raw unique suppliers:     {df['supplier_name'].nunique():,}")
+print(f"Cleaned unique suppliers: {df['supplier_name_clean'].nunique():,}")
 
-Because the header and footer share the same data scope as the page, title is available in all three templates.
+# Ensure numeric and categorical dtypes
+df["awarded_amt"] = pd.to_numeric(df["awarded_amt"], errors="coerce")
+for col in ["agency", "tender_detail_status", "financial_year", "award_quarter"]:
+    df[col] = df[col].astype("category")
 
-Passing data into partials
-Partials can take their own arguments. Pass them as the second argument to include():
+print("\nFinal dtypes:")
+print(df.dtypes)
 
-<%- include('nav', { current: 'home' }); -%>
-
-A note on trimming
-Use the newline-trimming close tag -%> after an include() (as above) to keep your generated HTML from accumulating blank lines. See Tags for the full set of whitespace controls.
-
-Caching
-EJS compiles each template into a JavaScript function. Caching stores that compiled function so repeat renders of the same template skip the compile step.
-
-Enabling the cache
-Set the cache option to true. Because cached functions are keyed by file path, you must also provide a filename:
-
-import ejs from 'ejs';
-
-const html = ejs.render(template, data, {
-  cache: true,
-  filename: '/path/to/template.ejs',
-});
-
-When you render through ejs.renderFile() or Express, filename is set for you: just pass cache: true.
-
-Swapping in a custom cache
-By default EJS caches into a plain object that grows without bound. For long-running servers, assign your own cache (anything with set, get, and reset methods) to ejs.cache. An LRU cache is a common choice:
-
-import ejs from 'ejs';
-import { LRUCache } from 'lru-cache';
-
-ejs.cache = new LRUCache({ max: 100 }); // keep the 100 most-recent templates
-
-Clearing the cache
-Call ejs.clearCache() to empty the cache, useful in development when templates change on disk:
-
-ejs.clearCache();
-
-Custom File Loader
-The default file loader is fs.readFileSync. To customize how template files are read off disk, assign your own function to ejs.fileLoader:
-
-import ejs from 'ejs';
-import fs from 'fs';
-
-const myFileLoader = function (filePath) {
-  return 'myFileLoader: ' + fs.readFileSync(filePath);
-};
-
-ejs.fileLoader = myFileLoader;
-
-With this you can preprocess a template before it is read, for example to strip a custom header or pull templates from somewhere other than the filesystem.
-
-Client-Side Support
-EJS runs in the browser as well as on the server. Because browsers have no filesystem, a few file-oriented features behave differently. See the caveats below.
-
-Add the script
-Download ejs.js or ejs.min.js from the latest release and drop it in a script tag. EJS attaches itself to the global ejs object:
-
-<script src="ejs.min.js"></script>
-<script>
-  const people = ['geddy', 'neil', 'alex'];
-  const html = ejs.render('<%= people.join(", "); %>', { people });
-  document.body.innerHTML = html;
-</script>
-
-Alternatively, compile it yourself: clone the repository and run jake build (or $(npm bin)/jake build if jake is not installed globally).
-
-Caveats in the browser
-renderFile is unavailable. There is no filesystem to read from, so use ejs.render() (or ejs.compile()) with a template string instead.
-File-based includes don’t work by default. Relative include() paths resolve against the filesystem. In the browser, supply your partials through the includer option, preload them as strings, or pass an include callback as the third argument to a compiled function:
-const str = "Hello <%= include('file', {person: 'John'}); %>";
-const fn = ejs.compile(str);
-
-fn(data, null, function (path, d) { // include callback
-  // path -> 'file'
-  // d -> {person: 'John'}
-  // Return the contents of the file as a string
-}); // returns the rendered string
-
-Options
-All EJS rendering functions (ejs.render(), ejs.renderFile(), and ejs.compile()) accept an optional options object as their final argument.
-
-Common options
-Option	Default	Description
-cache	false	Compiled functions are cached; requires filename. See Caching.
-filename	—	The template’s path. Used as the cache key and to resolve relative includes.
-root	—	Project root for includes with an absolute path (e.g. /file.ejs). May be an array.
-views	—	Array of paths searched when resolving relative includes.
-context	null	Function execution context (this) inside the template.
-compileDebug	true	When false, no debug instrumentation is compiled.
-escape	HTML escape	The escaping function applied to <%= output.
-Delimiter options
-Option	Default	Description
-delimiter	%	The inner delimiter character.
-openDelimiter	<	The opening delimiter character.
-closeDelimiter	>	The closing delimiter character.
-See Custom Delimiters for examples.
-
-Output & scope options
-Option	Default	Description
-strict	false	Generate the function in strict mode (disables with).
-_with	true	Whether to use with(){} for the data scope. Disabling implies strict.
-localsName	locals	Name of the object holding locals when with is disabled.
-destructuredLocals	[]	Locals always destructured from the data object (available even in strict mode).
-outputFunctionName	—	If set (e.g. 'echo'), exposes a print function for use inside scriptlet tags.
-rmWhitespace	false	Remove all safe-to-remove whitespace: leading/trailing whitespace on each line, and blank lines. Because trailing spaces are removed first, -%> reliably trims the newline after a tag.
-async	false	Use an async function for rendering, enabling await inside templates. Depends on async/await support in the JS runtime.
-Advanced
-Option	Default	Description
-debug	false	Output the generated function body for inspection.
-includer	—	Custom function to resolve and load includes.
-unsafePrototypeLocals	false	Exposes the prototype chain of the locals object inside templates. Enabling it disables the v6 prototype-pollution mitigation.
-Tip
-
-When rendering through Express, filename and cache are managed for you. You typically only need to pass your own template data.
-
-CLI Usage
 
