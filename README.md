@@ -281,71 +281,10 @@ Potential future enhancements include:
 </p>
 
 
-From Wikipedia, the free encyclopedia
-Microsoft Power BI
+Data analysis is the process of inspecting, cleansing, transforming and modeling data to discover useful information, draw conclusions and support decision-making. It is used in business, science, social science, healthcare and many other fields. In 1961 the statistician John Tukey described it as covering techniques for analyzing data and interpreting results, planning data collection to make analysis easier and more accurate, and the statistical methods that apply to analysis.
 
+Data analysis is usually iterative. Analysts specify the data needed, collect and organize it, and clean it of errors, duplicates and missing values. They then explore it using descriptive statistics such as the mean, median and standard deviation, and data visualization; build mathematical models; and apply inferential statistics to examine relationships between variables. Results are communicated to users, often as tables and charts.[1]
 
-Developer	Microsoft
-Release	July 11, 2011; 15 years ago
-Stable release(s) [±]
-Windows	December 2026 Update (2.161.732) / December 14, 2026; 4 days ago[1][2][3]
-Android	2.2.260616 (Build 21311025) / June 17, 2026; 6 months ago[4][5]
-iOS[a]	38.9 / December 10, 2026; 8 days ago[6]
-M365 ecosystem	1.20 / May 7, 2026; 7 months ago[7]
-Operating system	
-Windows 10, 11
-Android 8+
-iOS 18+[b]
-watchOS 4+
-web 
-Discontinued
-Type	Data visualization
-Business intelligence
-License	Proprietary
-Website	powerbi.microsoft.com 
-Microsoft Power BI is an interactive data visualization, database management, and data modeling software product developed by Microsoft with a primary focus on business intelligence (BI).[8] It is part of the Microsoft Power Platform.
+Analyzing quantitative data involves both checking and structuring the numbers. Practices include checking raw data for anomalies, re-performing key calculations, confirming that totals match their subtotals, and normalizing figures for comparison, for example per person, relative to GDP, or against a base year. Problems can be broken into component parts, as in the MECE principle and DuPont analysis, which splits a company's return on equity into its contributing factors. Statistical methods test relationships. Hypothesis testing checks a stated hypothesis against the data and must allow for type I and type II errors, regression analysis estimates how far one variable affects another, and necessary condition analysis identifies conditions that must be present for an outcome to occur. In finance and public policy, analysts also recast figures under different assumptions: financial statement analysis estimates future cash flow and company value, and government budget offices model alternative future scenarios.
 
-Power BI is a collection of software services, apps, and connectors that work together to turn various sources of data into static and interactive data visualizations. Data may be input by reading directly from a database, webpage, PDF, or structured files such as spreadsheets, CSV, XML, JSON,[9] XLSX, and SharePoint.[10]
-
-General
-Power BI provides cloud-based BI (business intelligence) services, known as "Power BI Services", along with a desktop-based interface, called "Power BI Desktop". It provides data warehouse capabilities including data preparation, data mining, and interactive dashboards.[11]
-
-In March 2016, Microsoft released an additional service called Power BI Embedded on its Azure cloud platform.[12] One main differentiator of the product is the ability to load custom visualizations.
-
-History
-The software originated from the Microsoft Excel add-ins Power Query, Power Pivot, and Power View. It was conceived by Thierry D'Hers and Amir Netz of Microsoft's SQL Server Reporting Services team,[13] and designed by Ron George in the summer of 2010 under the name Project Crescent.[14] Project Crescent became available for public download on 11 July 2011, bundled with SQL Server Codename Denali.[15] Renamed Power BI, the application was unveiled in September 2013 as Power BI for Office 365.[16] Over time, Microsoft added features like questions and answers, enterprise-level data connectivity, and security options via Power BI Gateways.[11] Power BI was released to the general public on 24 July 2015, and is available for desktop, web, and mobile platforms.[17]
-
-On 14 April 2015, Microsoft announced that it had acquired the Canadian company Datazen, to "complement Power BI, our cloud-based business analytics service, rounding out our mobile capabilities for customers who need a mobile BI solution implemented on-premises and optimized for SQL Server." [18] Most of the 'visuals' in Power BI started life as Datazen visuals.
-
-Key components
-
-Example of a screenshot from the software
-Key components of the Power BI ecosystem are as follows:
-
-Power BI Desktop[19]
-The Windows desktop-based application for PCs, primarily for designing and publishing reports to the service.
-Power BI Service
-The SaaS-based (software as a service) online service. This was formerly known as Power BI for Office 365, now referred to as PowerBI.com or simply Power BI.
-Power BI Mobile Apps
-Power BI Mobile apps are for Android and iOS devices, as well as for Windows phones and tablets.
-Power BI Gateway
-Gateways are used to sync external data in and out of Power BI and are required for automated refreshes. In enterprise mode, it can also be used by Microsoft Power Automate (previously called Flows) and PowerApps in Office 365.
-Power BI Embedded
-Power BI REST API can be used to build dashboards and reports into the custom applications that serve Power BI users and non-Power BI users.
-Power BI Report Server
-An on-premises Power BI is a reporting product for companies that choose not to store data in the cloud-based Power BI Service.
-Power BI Premium
-Capacity-based offering that includes flexibility to publish reports broadly across an enterprise without requiring recipients to be licensed individually per user. This provides greater scale and performance than shared capacity in the Power BI Service.
-Power BI Visuals Marketplace
-A marketplace of custom visuals and R-powered visuals.[20]
-Power BI Dataflow[21]
-A Power Query implementation in the cloud that can be used for data transformations to make a common Power BI Semantic Model, which can then be made available for report developers through Microsoft's Common Data Service. For example, it can be used as an alternative to doing transformations in SSAS and may ensure that several report developers use data that has been transformed similarly.
-Power BI Semantic Model[22]
-A Power BI Semantic Model (formerly Dataset) can work as a collection of data for use in Power BI reports, and can either be connected to or imported into a Power BI Report.[23] A semantic model can be connected to and get its source data through one or more dataflows. In October 2026, announced it's support for Apache OSSIE by releasing Apache Ossie Microsoft Converter [24]
-Power BI Datamart
-Within Power BI, the datamart is a container that combines Power BI Dataflows, datasets, and a type of data mart or data warehouse (in the form of an Azure SQL Database) into the same interface. The interface then has the possibility of being a single place for the administration of both the ETL layer (Dataflow), an intermediary data mart (with for instance storage of star schemas, dimension tables, fact tables), and finally the modeling layer (dataset).
-Power BI Datahub
-A data hub for discovering Power BI datasets within an organization's Power BI Service so that datasets may be reused from one central location. It offers details on the things as well as an access point for working with them, such as building reports on top of them, utilizing them with Excel's Analyze feature, accessing settings, controlling permissions, and more.[25]
-Power Query
-Further information: Power Query
-ETL processes in both the web and desktop versions of Power BI are facilitated in Power Query through built-in connectors to pull data from a wide variety of sources. Power Query provides a GUI which allows users to perform many common data preparation operations without needing to write code, though more advanced operations may be performed through expressions written in the M formula language.[26]
+In statistical applications, data analysis is often divided into descriptive statistics, exploratory data analysis (EDA) and confirmatory data analysis (CDA). EDA looks for new features in the data, while CDA tests existing hypotheses. Related fields include data mining, which focuses on modeling and knowledge discovery for prediction; business intelligence, which relies heavily on aggregating business information; predictive analytics, which uses statistical models to forecast or classify; and text analytics, which extracts information from unstructured data such as text. Analysis can be weakened by poor data quality, by cognitive biases such as confirmation bias, and by audiences with limited numeracy. Analysts use a range of software, including spreadsheets, statistical packages and programming libraries, and reproducibility depends on documenting the analysis workflow.
