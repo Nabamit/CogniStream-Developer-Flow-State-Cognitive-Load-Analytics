@@ -281,10 +281,55 @@ Potential future enhancements include:
 </p>
 
 
-Data analysis is the process of inspecting, cleansing, transforming and modeling data to discover useful information, draw conclusions and support decision-making. It is used in business, science, social science, healthcare and many other fields. In 1961 the statistician John Tukey described it as covering techniques for analyzing data and interpreting results, planning data collection to make analysis easier and more accurate, and the statistical methods that apply to analysis.
+On Wikipedia and other sites running on MediaWiki, Special:Random can be used to access a random article in the main namespace; this feature is useful as a tool to view a random article. There is often a link to that page in the wiki's site-sidebar labeled "Random article" or "Random page".
 
-Data analysis is usually iterative. Analysts specify the data needed, collect and organize it, and clean it of errors, duplicates and missing values. They then explore it using descriptive statistics such as the mean, median and standard deviation, and data visualization; build mathematical models; and apply inferential statistics to examine relationships between variables. Results are communicated to users, often as tables and charts.[1]
+Depending on your browser, it's also possible to load a random page using a keyboard shortcut (in Edge and Chrome Alt+X, in Firefox Alt-Shift+X).
 
-Analyzing quantitative data involves both checking and structuring the numbers. Practices include checking raw data for anomalies, re-performing key calculations, confirming that totals match their subtotals, and normalizing figures for comparison, for example per person, relative to GDP, or against a base year. Problems can be broken into component parts, as in the MECE principle and DuPont analysis, which splits a company's return on equity into its contributing factors. Statistical methods test relationships. Hypothesis testing checks a stated hypothesis against the data and must allow for type I and type II errors, regression analysis estimates how far one variable affects another, and necessary condition analysis identifies conditions that must be present for an outcome to occur. In finance and public policy, analysts also recast figures under different assumptions: financial statement analysis estimates future cash flow and company value, and government budget offices model alternative future scenarios.
+To create a link to a random page in a different namespace, use [[Special:Random/Namespace]]. For example, Special:Random/Talk will take you to a random article's talk page. Selecting a random page from two or more namespaces is also possible by separating the namespaces with commas. Special:Random/Wikipedia,Talk goes to either an article's talk page or a project page. This also works with the article namespace as in Special:Random/Wikipedia.
 
-In statistical applications, data analysis is often divided into descriptive statistics, exploratory data analysis (EDA) and confirmatory data analysis (CDA). EDA looks for new features in the data, while CDA tests existing hypotheses. Related fields include data mining, which focuses on modeling and knowledge discovery for prediction; business intelligence, which relies heavily on aggregating business information; predictive analytics, which uses statistical models to forecast or classify; and text analytics, which extracts information from unstructured data such as text. Analysis can be weakened by poor data quality, by cognitive biases such as confirmation bias, and by audiences with limited numeracy. Analysts use a range of software, including spreadsheets, statistical packages and programming libraries, and reproducibility depends on documenting the analysis workflow.
+Display a random page in other namespaces:
+Article	Talk
+User	Talk
+Wikipedia	Talk
+File	Talk
+MediaWiki	Talk
+Template	Talk
+Help	Talk
+Category	Talk
+Portal	Talk
+Draft	Talk
+TimedText	Talk
+Module	Talk
+   
+Display a random redirect in other namespaces:
+Main	Talk
+User	Talk
+Wikipedia	Talk
+File	Talk
+MediaWiki	Talk
+Template	Talk
+Help	Talk
+Category	Talk
+Portal	Talk
+Draft	Talk
+TimedText	Talk
+Module	Talk
+ 
+If you are wondering if the "random article" feature is really random, read the detailed answer.
+
+See also
+Wikipedia:Random page patrol
+Wikipedia:Random pages test
+Wikipedia:Wiki-Link Game – fun with the Random article feature
+Wikipedia:Enhanced Random Article – custom script
+randomlink.js – tool to follow a random link or go to a random page in a category, list or WikiProject
+Special:RandomInCategory
+Template:Random page in category
+Wikimedia sister projects
+Wikiversity:Random
+Wiktionary:Random page
+Wikinews:Portal:Random
+External links
+mw:API:Random, documentation for the Mediawiki Random API, which generates an arbitrary number of random pages from a MediaWiki site, optionally filtered by namespace
+Random Article Project
+Random page in category on toolforge – Random page in category with some more advanced options
