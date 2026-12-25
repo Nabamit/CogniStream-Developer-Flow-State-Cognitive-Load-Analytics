@@ -281,55 +281,80 @@ Potential future enhancements include:
 </p>
 
 
-On Wikipedia and other sites running on MediaWiki, Special:Random can be used to access a random article in the main namespace; this feature is useful as a tool to view a random article. There is often a link to that page in the wiki's site-sidebar labeled "Random article" or "Random page".
+Copilot Search Branding
 
-Depending on your browser, it's also possible to load a random page using a keyboard shortcut (in Edge and Chrome Alt+X, in Firefox Alt-Shift+X).
+Like
 
-To create a link to a random page in a different namespace, use [[Special:Random/Namespace]]. For example, Special:Random/Talk will take you to a random article's talk page. Selecting a random page from two or more namespaces is also possible by separating the namespaces with commas. Special:Random/Wikipedia,Talk goes to either an article's talk page or a project page. This also works with the article namespace as in Special:Random/Wikipedia.
+Dislike
+Power Pivot is Excel’s data-modeling engine for connecting multiple tables, handling large datasets, and creating advanced calculations with DAX. It works with the Excel Data Model and complements Power Query, which is mainly used to import and clean data.
+What Power Pivot does
+Connects tables using relationships, similar to a relational database.
+Creates Data Models containing multiple related tables.
+Calculates metrics with DAX, such as totals, ratios, year-over-year growth, and rolling averages.
+Supports PivotTables and PivotCharts based on the model.
+Handles larger datasets more efficiently than relying on worksheet formulas and repeated lookups.
+Works with Power Query: Power Query prepares the data; Power Pivot models and analyzes it. 
+Microsoft
+Microsoft
++1
+How to enable it in Excel
+Open Excel.
+Select File → Options.
+Choose Add-ins.
+At the bottom, set Manage to COM Add-ins.
+Select Go.
+Check Microsoft Power Pivot for Excel.
+Select OK.
+The Power Pivot tab should then appear on the ribbon. Availability can vary by Excel edition, but Microsoft lists support for Excel for Microsoft 365, Excel 2024, Excel 2021, Excel 2019, and Excel 2016. 
+Microsoft
+Microsoft
 
-Display a random page in other namespaces:
-Article	Talk
-User	Talk
-Wikipedia	Talk
-File	Talk
-MediaWiki	Talk
-Template	Talk
-Help	Talk
-Category	Talk
-Portal	Talk
-Draft	Talk
-TimedText	Talk
-Module	Talk
-   
-Display a random redirect in other namespaces:
-Main	Talk
-User	Talk
-Wikipedia	Talk
-File	Talk
-MediaWiki	Talk
-Template	Talk
-Help	Talk
-Category	Talk
-Portal	Talk
-Draft	Talk
-TimedText	Talk
-Module	Talk
- 
-If you are wondering if the "random article" feature is really random, read the detailed answer.
+Basic workflow
+Import and clean data with Power Query.
+Load the tables into the Data Model.
+Open Power Pivot → Manage.
+Create relationships between tables using matching key columns.
+Create measures with DAX.
+Insert a PivotTable using This Workbook’s Data Model.
+Add slicers, filters, charts, or KPIs.
+Example DAX measures
+DAX
 
-See also
-Wikipedia:Random page patrol
-Wikipedia:Random pages test
-Wikipedia:Wiki-Link Game – fun with the Random article feature
-Wikipedia:Enhanced Random Article – custom script
-randomlink.js – tool to follow a random link or go to a random page in a category, list or WikiProject
-Special:RandomInCategory
-Template:Random page in category
-Wikimedia sister projects
-Wikiversity:Random
-Wiktionary:Random page
-Wikinews:Portal:Random
-External links
-mw:API:Random, documentation for the Mediawiki Random API, which generates an arbitrary number of random pages from a MediaWiki site, optionally filtered by namespace
-Random Article Project
-Random page in category on toolforge – Random page in category with some more advanced options
+Copy
+Total Sales :=
+SUM(Sales[Amount])
+DAX
+
+Copy
+Total Profit :=
+SUM(Sales[Revenue]) - SUM(Sales[Cost])
+DAX
+
+Copy
+Profit Margin :=
+DIVIDE([Total Profit], [Total Sales])
+Measures are generally preferable to calculated columns for aggregated reporting because they calculate in the context of the PivotTable or report filters. Microsoft provides separate guidance for calculated columns, calculated fields—also called measures—and DAX context. 
+Microsoft
+Microsoft
+
+Power Pivot vs. Power Query vs. PivotTable
+Tool	Main purpose
+Power Query	Import, clean, transform, and combine data
+Power Pivot	Build relationships, create a Data Model, and write DAX
+PivotTable	Summarize and interact with the modeled data
+Power BI	Build broader interactive reports and publish them for sharing
+A typical Excel analytics workflow is therefore: Power Query → Power Pivot/Data Model → PivotTable or PivotChart. 
+Microsoft
+Microsoft
++1
+
+When to use Power Pivot
+Use it when you need to:
+
+Analyze several related tables without merging them into one sheet.
+Replace complex chains of VLOOKUP, XLOOKUP, or helper columns.
+Create reusable business metrics.
+Analyze sales, inventory, finance, customer, or operational data.
+Build reports that refresh when source data changes.
+Work with datasets too large or complex for ordinary worksheet formulas.
+Power Pivot is most useful when the problem is data modeling and reusable analysis, not merely creating a simple one-table PivotTable.
