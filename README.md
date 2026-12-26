@@ -281,80 +281,63 @@ Potential future enhancements include:
 </p>
 
 
-Copilot Search Branding
-
-Like
-
-Dislike
-Power Pivot is Excel’s data-modeling engine for connecting multiple tables, handling large datasets, and creating advanced calculations with DAX. It works with the Excel Data Model and complements Power Query, which is mainly used to import and clean data.
-What Power Pivot does
-Connects tables using relationships, similar to a relational database.
-Creates Data Models containing multiple related tables.
-Calculates metrics with DAX, such as totals, ratios, year-over-year growth, and rolling averages.
-Supports PivotTables and PivotCharts based on the model.
-Handles larger datasets more efficiently than relying on worksheet formulas and repeated lookups.
-Works with Power Query: Power Query prepares the data; Power Pivot models and analyzes it. 
-Microsoft
-Microsoft
-+1
-How to enable it in Excel
-Open Excel.
-Select File → Options.
-Choose Add-ins.
-At the bottom, set Manage to COM Add-ins.
-Select Go.
-Check Microsoft Power Pivot for Excel.
-Select OK.
-The Power Pivot tab should then appear on the ribbon. Availability can vary by Excel edition, but Microsoft lists support for Excel for Microsoft 365, Excel 2024, Excel 2021, Excel 2019, and Excel 2016. 
-Microsoft
-Microsoft
-
-Basic workflow
-Import and clean data with Power Query.
-Load the tables into the Data Model.
-Open Power Pivot → Manage.
-Create relationships between tables using matching key columns.
-Create measures with DAX.
-Insert a PivotTable using This Workbook’s Data Model.
-Add slicers, filters, charts, or KPIs.
-Example DAX measures
-DAX
-
-Copy
-Total Sales :=
-SUM(Sales[Amount])
-DAX
-
-Copy
-Total Profit :=
-SUM(Sales[Revenue]) - SUM(Sales[Cost])
-DAX
-
-Copy
-Profit Margin :=
-DIVIDE([Total Profit], [Total Sales])
-Measures are generally preferable to calculated columns for aggregated reporting because they calculate in the context of the PivotTable or report filters. Microsoft provides separate guidance for calculated columns, calculated fields—also called measures—and DAX context. 
-Microsoft
-Microsoft
-
-Power Pivot vs. Power Query vs. PivotTable
-Tool	Main purpose
-Power Query	Import, clean, transform, and combine data
-Power Pivot	Build relationships, create a Data Model, and write DAX
-PivotTable	Summarize and interact with the modeled data
-Power BI	Build broader interactive reports and publish them for sharing
-A typical Excel analytics workflow is therefore: Power Query → Power Pivot/Data Model → PivotTable or PivotChart. 
-Microsoft
-Microsoft
-+1
-
-When to use Power Pivot
-Use it when you need to:
-
-Analyze several related tables without merging them into one sheet.
-Replace complex chains of VLOOKUP, XLOOKUP, or helper columns.
-Create reusable business metrics.
-Analyze sales, inventory, finance, customer, or operational data.
-Build reports that refresh when source data changes.
-Work with datasets too large or complex for ordinary worksheet formulas.
-Power Pivot is most useful when the problem is data modeling and reusable analysis, not merely creating a simple one-table PivotTable.
+WP_013752591   1 MKHKy-----------------------lVLGLITTALLGCGEvqla------advAPVEldknteIADGTMMlkgqwit 51 
+NP_463175      1 MRYDisrdaicygff---mrllkrvivvvLLGVILFMVRDdiryvyqlilkygdkpSALA------LSSYKAVi------ 65 
+NP_312618      1 MKRKpl---------------------iaFFIAIFIALTIlilfp-------fnctYKKS------PQEHSLSf------ 40 
+WP_011394853   1 MRRSpvirlsafsghlthcikhslrlaasITFSVGLVAHAEAI-----------------------EISLQLTe------ 51 
+WP_011163327   1 MKTQi-----------------------vLTTLLSLSTSA--------------------------FAAEAVSvqka--- 28 
+WP_084227438   1 MSGIgrltklkdkrmalfsdktrsrllliVLLLSTILSGClwfntvs---sattktTEVWd-----LNHYLLSktlt--- 69 
+WP_002440959   1 MVNIcafgkvyr---------ksinialsFLALFFILGGGavyys-------lageVTVS------DPAYTLKmlkk--- 55 
+WP_048481328   1 MSGKkrlw-----------------lllpLLLLSGWIAWHfpdysp----lksgieTEWD------LSRYQPIe------ 47 
+WP_095977842   1 MSVPstv-----------------------------------------------ppAPLEvr---dARPERVDlpf--gp 28 
+WP_114984092   1 MRTfln---------------------fvLLLLLSGMAHLPASa---------------------dPPQYNSIrllsv-- 36 
+WP_013752591  52 EPNgdv------miDPQTSGLTV--WNDKLVSLSDRSadvsqrMQLHVISPdT-AKLSGkqmMLSLseslkdscfAGYiq 122
+NP_463175     66 QQKpva------gvKSNLSGLTYsaEDRMLFAVINNP------PELVWLTT-E-GQLVG---RMPL---------QGI-- 117
+NP_312618     41 -IKqlp-------ntVNLSSLTYnkEDDFLYATQNSP------AQLLKITK-S-GDIMD---RAPL---------PFI-- 90 
+WP_011394853  52 SPSiknk----aqgLTEPSGLSMg-aNGDLWTVSDDT------AKLFRLNA-G-GAIID---SLDV---------TG--- 103
+WP_011163327  29 ----------lpevGSNLSGITYnyDSDSYFLIQNNS------GNIFEYKV-DfTKPVR---TIRM---------TNLt- 78 
+WP_084227438  70 ----------idgiEDNLSGITYhpDSGHLYGIVNNP------EQIVVISK-N-GQLLR---KIDL---------IGF-- 117
+WP_002440959  56 -----------lpdvSNLSSLTYipEENILVATLNKP------ATLLKLTT-D-GDIIS---RSPL---------TFI-- 102
+WP_048481328  48 PARhvd------giQENLSGITYhpPSGLLYAVTNRP------CKVHVLNK-N-GELQR---TIDL---------PGF-- 99 
+WP_095977842  29 EQRvsqllpalskvVKEPSGIVFhpGRGTLFVVGDK-------GDVAELTR-E-GEVRQ---RARH---------DGL-- 85 
+WP_114984092  37 ----------qslpVIDPSGLDLhsDPNYLWTVSDEPm-----GQIHRITT-G-GQIVE---SLPY---------LG--- 84 
+WP_013752591 123 gnPDLEALVAVPDEpgVFLtITEDASsykglsescvtqygesgsvdypfvLIRLEVQqdnsv-----lmthARPLK--FS 195
+NP_463175    118 --HDPESIAWSGGN--QFQ-IGSEKDg----------------------aVYKTQVDiqrg------tmqiISMVK--LE 162
+NP_312618     91 --SDAETIEHIQGN--IFA-AVDEKTs----------------------eLFFFTVtkdm-------hisfRNKIQ--LE 134
+WP_011394853 104 --AGFEGVAYDAKNs-RLI-AVKEESn----------------------eLFIINPGnkqli-----errkLSAVEg-FS 151
+WP_011163327  79 -dADTEDIVYLGNN--QYA-ISTESNq----------------------vLI-LKIDevqttvdvrdsrddVQMMQ--LP 129
+WP_084227438 118 --SDTESIDYVGGD--RFI-VSEERQq----------------------tISFVDIHdttte----vhysdVKTLA--LL 164
+WP_002440959 103 --KDAETVEYIGDG--KLA-MVDERSs----------------------vLHIVNLAnlqp-------vkpVGTID--LQ 146
+WP_048481328 100 --RDTESITYLYDN--FFV-IAEENLy----------------------nLMRVEITeates----ithdqAVRFN--LA 146
+WP_095977842  86 ---GFEGITVGPDG--RLF-AIEERKkp---------------------rIHELDPQtlk--------lkaEYEVDttLK 130
+WP_114984092  85 --EDMEGITYDPETd-TLW-IVEERAr----------------------lMKQLDRDgni---------lqTRSLN--IG 127
+WP_013752591 196 PSfnlg--dypNDGIEGLALSQDG-RLYFALERDAQdraRIFTTTLNQDTwlhe----------------gfiVVEDskv 256
+NP_463175    163 GYdk-----akNKGLEGTAWDAKNeRLYAAKERKPI---MIKEVEMSKNGitralp------------saitaSVSD--- 219
+NP_312618    135 KFnk------kNRGFEGLAWKADDrMLFVAKERRPS---KIFIYQLSPDLlsvkqati--------pealndiRVND--- 194
+WP_011394853 152 QAapyfsqggaNKGLEGIAWNPVDgSFYVIKEGEPG---VLIHLSSDLNRviktv-------------klsetGVSDddt 215
+WP_011163327 130 APak------hNKGLEGVCFSKKHnTFYAVQEKKPK---RIFEWARPSHGndiadaaalgvkepfdtekilkhVMSD--- 197
+WP_084227438 165 PPek------aNKGIEGIAFSSQHgVFFVQ--EKPA---RIMHFALENDTqtnqfdv----------mknlrlEVGD--- 220
+WP_002440959 147 FItp-----ksNRGFEGMAWDADKkTLYVAKERDPY---GLYSVKWDASNhitgiykv--------nellknvNVKD--- 207
+WP_048481328 147 EEdd------dNNGIEGVAWSQQFg-LFAVNETPPT---LLHQPVDEWGMgvdlsg-----------llsmrlKVRD--- 202
+WP_095977842 131 GArvvg--esrNKSAEGLCYVPEQdAFYVVNQSPPWl--VKLRVPLDKKEgkakale----------avdlssAVRQq-- 194
+WP_114984092 128 QPn-------eNDGPEGITLNQLNrHFFVANEKNPR---IIWELNSNLDiirtthi-----------nfespfDITD--- 183
+WP_013752591 257 klpafkhgnhpINALEL-YERDGHEYLFAAa--rNDEKLWLVD-LAGQQETLIiNLGFYaavnepddicpawepmDNASI 332
+NP_463175    220 -----------VSGLEY-HAPTDSLLVLSD----ESKMILEVS-SEWRVRDRL-FLTAEwsg----------lrdDIPQP 271
+NP_312618    195 -----------ISGLAF-N--NESLMILSD----ESRKLLKFNlTEMSFIEML-DLTKGnhs----------ltsDLPQP 245
+WP_011394853 216 al-----ddidYSGLTV-IPEHNLLAIVSD----KAARVFFYDlQSGQVKGSA-ELMRPakap--------gkfkAVRKA 276
+WP_011163327 198 -----------LSACIY-DDKNNQLLLLSH----ESSRVMRLT-RQGQVVSTT-DLPLLp-----------------DQY 242
+WP_084227438 221 -----------FSGLTLlQGLDERLLVLSD----DSNSLHVID-LAGQEKSRI-RLGTGpyr----------lwpKMAQP 273
+WP_002440959 208 -----------ISALNF-D--KGNLFILSD----QSKGLVQID-PEGKVTGVL-NLRAGhhg----------lekDVPQA 257
+WP_048481328 203 -----------YAGLSVlPGKEDKLLILSE----SSDSLHVVD-MQGRELSRL-SLRAGklg----------ligWLWQP 255
+WP_095977842 195 -----------ASDVHY-DAATGHFLITESgaglEKGAVHEVT-REGKRVHHF-AVPGV-------------------RA 241
+WP_114984092 184 -----------ISGLFH-EAVRGELWILSD----ESRKIVVAG-TDLIPRYHF-DL-------------------NIVKP 226
+WP_013752591 333 EGLTI--IDDT-LWMVNDPwkkvylnnisceqnraKfekmaPLLFNLPIqdawftlggDE 389
+NP_463175    272 EGIAMd-NENN-LYIVSEP----------------------NLFYKFSCdiqnd------ 301
+NP_312618    246 EGIVTl-PDES-IYVASEP----------------------DILAKFVP---------NK 272
+WP_011394853 277 EGVAYdsKSGT-LYVVSDKd---------------------AALYAYKLimqe------- 307
+WP_011163327 243 EGMTFt-KDGK-LIVVSEP----------------------NIVVILK------------ 266
+WP_084227438 274 EGVTTd-AEGN-IYIVGEP----------------------NQFMVLTR---------TR 300
+WP_002440959 258 EGVASd-SAGN-IYVASEP----------------------NLFYKFVP---------LA 284
+WP_048481328 256 EGVAVd-NDGR-IYVVGEP----------------------NQFLVLERrpdr------- 284
+WP_095977842 242 EGLALd-DAGR-AYIADDA----------------------GGVLRIKR----------- 266
+WP_114984092 227 EGIAVd-FEGRrLYVVCDA----------------Q-----NRLYTYRL---------ET 255
