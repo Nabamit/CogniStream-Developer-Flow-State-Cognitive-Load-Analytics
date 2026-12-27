@@ -281,61 +281,22 @@ Potential future enhancements include:
 </p>
 
 
-WP_013752591   1 MKHKy-----------------------lVLGLITTALLGCGEvqla------advAPVEldknteIADGTMMlkgqwit 51 
-NP_463175      1 MRYDisrdaicygff---mrllkrvivvvLLGVILFMVRDdiryvyqlilkygdkpSALA------LSSYKAVi------ 65 
-NP_312618      1 MKRKpl---------------------iaFFIAIFIALTIlilfp-------fnctYKKS------PQEHSLSf------ 40 
-WP_011394853   1 MRRSpvirlsafsghlthcikhslrlaasITFSVGLVAHAEAI-----------------------EISLQLTe------ 51 
-WP_011163327   1 MKTQi-----------------------vLTTLLSLSTSA--------------------------FAAEAVSvqka--- 28 
-WP_084227438   1 MSGIgrltklkdkrmalfsdktrsrllliVLLLSTILSGClwfntvs---sattktTEVWd-----LNHYLLSktlt--- 69 
-WP_002440959   1 MVNIcafgkvyr---------ksinialsFLALFFILGGGavyys-------lageVTVS------DPAYTLKmlkk--- 55 
-WP_048481328   1 MSGKkrlw-----------------lllpLLLLSGWIAWHfpdysp----lksgieTEWD------LSRYQPIe------ 47 
-WP_095977842   1 MSVPstv-----------------------------------------------ppAPLEvr---dARPERVDlpf--gp 28 
-WP_114984092   1 MRTfln---------------------fvLLLLLSGMAHLPASa---------------------dPPQYNSIrllsv-- 36 
-WP_013752591  52 EPNgdv------miDPQTSGLTV--WNDKLVSLSDRSadvsqrMQLHVISPdT-AKLSGkqmMLSLseslkdscfAGYiq 122
-NP_463175     66 QQKpva------gvKSNLSGLTYsaEDRMLFAVINNP------PELVWLTT-E-GQLVG---RMPL---------QGI-- 117
-NP_312618     41 -IKqlp-------ntVNLSSLTYnkEDDFLYATQNSP------AQLLKITK-S-GDIMD---RAPL---------PFI-- 90 
-WP_011394853  52 SPSiknk----aqgLTEPSGLSMg-aNGDLWTVSDDT------AKLFRLNA-G-GAIID---SLDV---------TG--- 103
-WP_011163327  29 ----------lpevGSNLSGITYnyDSDSYFLIQNNS------GNIFEYKV-DfTKPVR---TIRM---------TNLt- 78 
-WP_084227438  70 ----------idgiEDNLSGITYhpDSGHLYGIVNNP------EQIVVISK-N-GQLLR---KIDL---------IGF-- 117
-WP_002440959  56 -----------lpdvSNLSSLTYipEENILVATLNKP------ATLLKLTT-D-GDIIS---RSPL---------TFI-- 102
-WP_048481328  48 PARhvd------giQENLSGITYhpPSGLLYAVTNRP------CKVHVLNK-N-GELQR---TIDL---------PGF-- 99 
-WP_095977842  29 EQRvsqllpalskvVKEPSGIVFhpGRGTLFVVGDK-------GDVAELTR-E-GEVRQ---RARH---------DGL-- 85 
-WP_114984092  37 ----------qslpVIDPSGLDLhsDPNYLWTVSDEPm-----GQIHRITT-G-GQIVE---SLPY---------LG--- 84 
-WP_013752591 123 gnPDLEALVAVPDEpgVFLtITEDASsykglsescvtqygesgsvdypfvLIRLEVQqdnsv-----lmthARPLK--FS 195
-NP_463175    118 --HDPESIAWSGGN--QFQ-IGSEKDg----------------------aVYKTQVDiqrg------tmqiISMVK--LE 162
-NP_312618     91 --SDAETIEHIQGN--IFA-AVDEKTs----------------------eLFFFTVtkdm-------hisfRNKIQ--LE 134
-WP_011394853 104 --AGFEGVAYDAKNs-RLI-AVKEESn----------------------eLFIINPGnkqli-----errkLSAVEg-FS 151
-WP_011163327  79 -dADTEDIVYLGNN--QYA-ISTESNq----------------------vLI-LKIDevqttvdvrdsrddVQMMQ--LP 129
-WP_084227438 118 --SDTESIDYVGGD--RFI-VSEERQq----------------------tISFVDIHdttte----vhysdVKTLA--LL 164
-WP_002440959 103 --KDAETVEYIGDG--KLA-MVDERSs----------------------vLHIVNLAnlqp-------vkpVGTID--LQ 146
-WP_048481328 100 --RDTESITYLYDN--FFV-IAEENLy----------------------nLMRVEITeates----ithdqAVRFN--LA 146
-WP_095977842  86 ---GFEGITVGPDG--RLF-AIEERKkp---------------------rIHELDPQtlk--------lkaEYEVDttLK 130
-WP_114984092  85 --EDMEGITYDPETd-TLW-IVEERAr----------------------lMKQLDRDgni---------lqTRSLN--IG 127
-WP_013752591 196 PSfnlg--dypNDGIEGLALSQDG-RLYFALERDAQdraRIFTTTLNQDTwlhe----------------gfiVVEDskv 256
-NP_463175    163 GYdk-----akNKGLEGTAWDAKNeRLYAAKERKPI---MIKEVEMSKNGitralp------------saitaSVSD--- 219
-NP_312618    135 KFnk------kNRGFEGLAWKADDrMLFVAKERRPS---KIFIYQLSPDLlsvkqati--------pealndiRVND--- 194
-WP_011394853 152 QAapyfsqggaNKGLEGIAWNPVDgSFYVIKEGEPG---VLIHLSSDLNRviktv-------------klsetGVSDddt 215
-WP_011163327 130 APak------hNKGLEGVCFSKKHnTFYAVQEKKPK---RIFEWARPSHGndiadaaalgvkepfdtekilkhVMSD--- 197
-WP_084227438 165 PPek------aNKGIEGIAFSSQHgVFFVQ--EKPA---RIMHFALENDTqtnqfdv----------mknlrlEVGD--- 220
-WP_002440959 147 FItp-----ksNRGFEGMAWDADKkTLYVAKERDPY---GLYSVKWDASNhitgiykv--------nellknvNVKD--- 207
-WP_048481328 147 EEdd------dNNGIEGVAWSQQFg-LFAVNETPPT---LLHQPVDEWGMgvdlsg-----------llsmrlKVRD--- 202
-WP_095977842 131 GArvvg--esrNKSAEGLCYVPEQdAFYVVNQSPPWl--VKLRVPLDKKEgkakale----------avdlssAVRQq-- 194
-WP_114984092 128 QPn-------eNDGPEGITLNQLNrHFFVANEKNPR---IIWELNSNLDiirtthi-----------nfespfDITD--- 183
-WP_013752591 257 klpafkhgnhpINALEL-YERDGHEYLFAAa--rNDEKLWLVD-LAGQQETLIiNLGFYaavnepddicpawepmDNASI 332
-NP_463175    220 -----------VSGLEY-HAPTDSLLVLSD----ESKMILEVS-SEWRVRDRL-FLTAEwsg----------lrdDIPQP 271
-NP_312618    195 -----------ISGLAF-N--NESLMILSD----ESRKLLKFNlTEMSFIEML-DLTKGnhs----------ltsDLPQP 245
-WP_011394853 216 al-----ddidYSGLTV-IPEHNLLAIVSD----KAARVFFYDlQSGQVKGSA-ELMRPakap--------gkfkAVRKA 276
-WP_011163327 198 -----------LSACIY-DDKNNQLLLLSH----ESSRVMRLT-RQGQVVSTT-DLPLLp-----------------DQY 242
-WP_084227438 221 -----------FSGLTLlQGLDERLLVLSD----DSNSLHVID-LAGQEKSRI-RLGTGpyr----------lwpKMAQP 273
-WP_002440959 208 -----------ISALNF-D--KGNLFILSD----QSKGLVQID-PEGKVTGVL-NLRAGhhg----------lekDVPQA 257
-WP_048481328 203 -----------YAGLSVlPGKEDKLLILSE----SSDSLHVVD-MQGRELSRL-SLRAGklg----------ligWLWQP 255
-WP_095977842 195 -----------ASDVHY-DAATGHFLITESgaglEKGAVHEVT-REGKRVHHF-AVPGV-------------------RA 241
-WP_114984092 184 -----------ISGLFH-EAVRGELWILSD----ESRKIVVAG-TDLIPRYHF-DL-------------------NIVKP 226
-WP_013752591 333 EGLTI--IDDT-LWMVNDPwkkvylnnisceqnraKfekmaPLLFNLPIqdawftlggDE 389
-NP_463175    272 EGIAMd-NENN-LYIVSEP----------------------NLFYKFSCdiqnd------ 301
-NP_312618    246 EGIVTl-PDES-IYVASEP----------------------DILAKFVP---------NK 272
-WP_011394853 277 EGVAYdsKSGT-LYVVSDKd---------------------AALYAYKLimqe------- 307
-WP_011163327 243 EGMTFt-KDGK-LIVVSEP----------------------NIVVILK------------ 266
+That screen is asking for your Site URI—not the full URL.
+
+Look at the example right below the box on your screen:
+[https://online.tableau.com/#/site/siteuri/](https://online.tableau.com/#/site/siteuri/)
+
+You only need to type the last word (siteuri part), without https://, without online.tableau.com, and without any slashes (/).
+
+How to find your exact Site URI
+Check your browser: Open a new tab, go to [https://online.tableau.com](https://online.tableau.com) (or open any saved Tableau bookmark/dashboard link from your email), and sign in. Look at the address bar—for example:
+If your address bar says [https://us-east-1.online.tableau.com/#/site/myanalytics/home](https://us-east-1.online.tableau.com/#/site/myanalytics/home)
+Your Site URI is just: myanalytics
+Use "Forgot URI" on that screen: If you don't have a saved link, click Forgot URI right under the Continue button. Enter your email address, and Tableau will email you the exact list of site URIs linked to your account.
+
+(Note: Unless you manage multiple Tableau Cloud sites as an admin, ignore the "Cloud Manager URI" line.)
+
+Also, if you only use Tableau Public (the free version at public.tableau.com), you won't have a Site URI at all—Tableau Public accounts don't connect to Tableau Cloud plugins.
 WP_084227438 274 EGVTTd-AEGN-IYIVGEP----------------------NQFMVLTR---------TR 300
 WP_002440959 258 EGVASd-SAGN-IYVASEP----------------------NLFYKFVP---------LA 284
 WP_048481328 256 EGVAVd-NDGR-IYVVGEP----------------------NQFLVLERrpdr------- 284
