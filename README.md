@@ -281,24 +281,49 @@ Potential future enhancements include:
 </p>
 
 
-That screen is asking for your Site URI—not the full URL.
-
-Look at the example right below the box on your screen:
-[https://online.tableau.com/#/site/siteuri/](https://online.tableau.com/#/site/siteuri/)
-
-You only need to type the last word (siteuri part), without https://, without online.tableau.com, and without any slashes (/).
-
-How to find your exact Site URI
-Check your browser: Open a new tab, go to [https://online.tableau.com](https://online.tableau.com) (or open any saved Tableau bookmark/dashboard link from your email), and sign in. Look at the address bar—for example:
-If your address bar says [https://us-east-1.online.tableau.com/#/site/myanalytics/home](https://us-east-1.online.tableau.com/#/site/myanalytics/home)
-Your Site URI is just: myanalytics
-Use "Forgot URI" on that screen: If you don't have a saved link, click Forgot URI right under the Continue button. Enter your email address, and Tableau will email you the exact list of site URIs linked to your account.
-
-(Note: Unless you manage multiple Tableau Cloud sites as an admin, ignore the "Cloud Manager URI" line.)
-
-Also, if you only use Tableau Public (the free version at public.tableau.com), you won't have a Site URI at all—Tableau Public accounts don't connect to Tableau Cloud plugins.
-WP_084227438 274 EGVTTd-AEGN-IYIVGEP----------------------NQFMVLTR---------TR 300
-WP_002440959 258 EGVASd-SAGN-IYVASEP----------------------NLFYKFVP---------LA 284
-WP_048481328 256 EGVAVd-NDGR-IYVVGEP----------------------NQFLVLERrpdr------- 284
-WP_095977842 242 EGLALd-DAGR-AYIADDA----------------------GGVLRIKR----------- 266
-WP_114984092 227 EGIAVd-FEGRrLYVVCDA----------------Q-----NRLYTYRL---------ET 255
+{
+  "cats": {
+    "name": "cats",
+    "followers": 25000,
+    "following": 5,
+    "posts": [
+      {
+        "image": "https://plus.unsplash.com/premium_photo-1677545182067-26ac518ef64f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Y2F0c3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
+        "likes": 200,
+        "comments": 17
+      },
+      {
+        "image": "https://images.unsplash.com/photo-1592194996308-7b43878e84a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y2F0c3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
+        "likes": 312,
+        "comments": 19
+      },
+      {
+        "image": "https://images.unsplash.com/photo-1577023311546-cdc07a8454d9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8Y2F0c3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
+        "likes": 1065,
+        "comments": 200
+      }
+    ]
+  },
+  "dogs": {
+    "name": "dogs",
+    "followers": 75000,
+    "following": 150,
+    "posts": [
+      {
+        "image": "https://images.unsplash.com/photo-1598133894008-61f7fdb8cc3a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8ZG9nc3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
+        "likes": 3000,
+        "comments": 41
+      },
+      {
+        "image": "https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fGRvZ3N8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60",
+        "likes": 2500,
+        "comments": 32
+      },
+      {
+        "image": "https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fGRvZ3N8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60",
+        "likes": 500,
+        "comments": 6
+      }
+    ]
+  }
+}
