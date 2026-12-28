@@ -1,23 +1,14 @@
-import { BarChart, Card, LineChart, Metric, Select, SelectItem, Text, Title } from "@tremor/react";
-import { useState } from "react";
-import { useApi, type Info, type Interruptions, type Summary, type Team, type TrendWeek } from "./api";
+import { BarChart, Card, Metric, Text, Title } from "@tremor/react";
+import { useApi, type Day, type Focus, type Survey } from "./api";
 import DayTimeline from "./DayTimeline";
 
 const number = (v: number) => v.toLocaleString("en-IN");
-const hours = (v: number) => `${Math.round(v)} h`;
 const percent = (v: number) => `${Math.round(v)}%`;
-const shortDate = (day: string) =>
-  new Date(`${day}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+const month = (day: string) =>
+  new Date(`${day}T00:00:00`).toLocaleDateString("en-GB", { month: "short", year: "numeric" });
 
-/** The rows of the team comparison: output first, then focus. */
-const COMPARISON: [string, (s: Summary) => string][] = [
-  ["Commits", (s) => number(s.commits)],
-  ["Hours in the IDE", (s) => hours(s.coding_hours)],
-  ["Slack messages received", (s) => number(s.messages)],
-  ["Interruptions", (s) => number(s.interruptions)],
-  ["Flow blocks", (s) => number(s.flow_blocks)],
-  ["Context-switching tax", (s) => percent(s.tax_percent)],
-];
+const KAVE = "https://www.kave.cc/datasets";
+const KAGGLE = "https://www.kaggle.com/datasets/berkayalan/stack-overflow-annual-developer-survey-2024";
 
 function Stat({ label, value, note }: { label: string; value: string; note: string }) {
   return (
@@ -29,165 +20,154 @@ function Stat({ label, value, note }: { label: string; value: string; note: stri
   );
 }
 
-export default function Report() {
-  const [team, setTeam] = useState<Team>("Team A");
-  const query = `?team=${encodeURIComponent(team)}`;
-  const info = useApi<Info>("/api/info");
-  const summary = useApi<Summary>(`/api/summary${query}`);
-  const teams = useApi<Summary[]>("/api/teams");
-  const interruptions = useApi<Interruptions>(`/api/interruptions${query}`);
-  const trend = useApi<TrendWeek[]>("/api/trend");
+function Table({ head, rows }: { head: string[]; rows: (string | number)[][] }) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="mt-4 w-full text-left text-tremor-default">
+        <thead className="text-tremor-content">
+          <tr>
+            {head.map((h, i) => (
+              <th key={h} className={`py-2 font-medium ${i ? "pl-4 text-right" : ""}`}>{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-tremor-border">
+          {rows.map((row) => (
+            <tr key={row[0]}>
+              {row.map((cell, i) => (
+                <td key={head[i]} className={`py-2.5 ${i ? "pl-4 text-right tabular-nums" : ""}`}>{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
-  const error = [info, summary, teams, interruptions, trend].find((r) => r.error)?.error;
+function Source({ href, children }: { href: string; children: string }) {
+  return <a className="font-medium text-tremor-brand hover:underline" href={href} target="_blank" rel="noreferrer">{children}</a>;
+}
+
+export default function Report() {
+  const focus = useApi<Focus>("/api/focus");
+  const survey = useApi<Survey>("/api/survey");
+  const days = useApi<Day[]>("/api/days");
+
+  const error = focus.error ?? survey.error ?? days.error;
   if (error) {
     return (
-      <div className="mx-auto max-w-xl py-8">
-        <Card>
-          <Title>The dashboard has no data to show</Title>
-          <Text className="mt-2">{error}</Text>
-          <Text className="mt-2">Then refresh this page.</Text>
-        </Card>
-      </div>
+      <Card className="mx-auto max-w-xl">
+        <Title>The report has no data to show</Title>
+        <Text className="mt-2">{error}</Text>
+        <Text className="mt-2">Then refresh this page.</Text>
+      </Card>
     );
   }
-  if (!info.data || !summary.data || !teams.data || !interruptions.data || !trend.data) {
-    return <Text>Loading…</Text>;
-  }
+  if (!focus.data || !survey.data || !days.data) return <Text>Loading…</Text>;
 
-  const s = summary.data;
-  const { causes } = interruptions.data;
-  const top = [...causes].sort((a, b) => b.regained_flow_hours - a.regained_flow_hours)[0];
-  const who = team === "all" ? "Both teams together" : team;
-  const lose = team === "all" ? "lose" : "loses";
+  const f = focus.data.summary;
+  const s = survey.data.summary;
+  const searching = survey.data.searching;
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <Text>
-          {shortDate(info.data.first_day)} to {shortDate(info.data.last_day)}, simulated data
-        </Text>
-        <Select className="w-44" value={team} onValueChange={(v) => setTeam(v as Team)} enableClear={false} aria-label="Team">
-          <SelectItem value="Team A">Team A</SelectItem>
-          <SelectItem value="Team B">Team B</SelectItem>
-          <SelectItem value="all">Both teams</SelectItem>
-        </Select>
-      </div>
-
       <Card className="p-6 sm:p-8">
         <h2 className="max-w-3xl text-2xl font-semibold leading-snug sm:text-3xl">
-          {who} {lose} {percent(s.tax_percent)} of possible flow time to Slack interruptions.
+          Only {f.flow_blocks} of {number(f.blocks)} focus blocks reached 90 minutes. Half ended within {Math.round(f.median_minutes)}.
         </h2>
         <p className="mt-3 max-w-3xl text-tremor-content">
-          Without messages, {hours(s.possible_flow_hours)} could have been deep focus. Only {hours(s.actual_flow_hours)} was.
-          {top && (
-            <>
-              {" "}The biggest cause is <strong className="text-tremor-content-strong">{top.label.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}s</strong>.
-              If they had not interrupted anyone, the loss would be about {percent(top.tax_without_percent)}.
-            </>
-          )}
+          {f.long_periods} work periods were long enough for deep flow, but only {f.periods_with_flow} had it.
+          In the others, pauses of 5 to 45 minutes cut the work into pieces.
+        </p>
+        <p className="mt-3 max-w-3xl text-tremor-default text-tremor-content">
+          Real activity of {f.developers} anonymous Visual Studio users, {month(f.first_day)} to {month(f.last_day)}.
+          Source: <Source href={KAVE}>KaVE, TU Darmstadt</Source>. A small sample, so it does not describe all developers.
         </p>
       </Card>
 
       <section className="grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Key numbers">
-        <Stat label="Flow blocks" value={number(s.flow_blocks)} note={`${info.data.flow_block_minutes}+ min without a message`} />
-        <Stat label="Interruptions" value={number(s.interruptions)} note="Messages that broke focus" />
-        <Stat label="Time to refocus" value={hours(s.recovery_hours)} note="Between message and coding again" />
-        <Stat label="Hours in the IDE" value={hours(s.coding_hours)} note={`${number(s.commits)} commits`} />
+        <Stat label="Focus time recorded" value={`${Math.round(f.hours)} h`} note={`${f.days} developer days`} />
+        <Stat label="Typical focus block" value={`${Math.round(f.median_minutes)} min`} note={`Longest: ${f.longest_minutes} min`} />
+        <Stat label="Pauses" value={number(f.pauses)} note="5 to 45 min, then back to work" />
+        <Stat label="Switches to other apps" value={number(f.switches)} note={`Typically ${f.switch_seconds} sec, ${f.switch_developers} developers`} />
       </section>
 
       <section className="grid gap-6 lg:grid-cols-2">
         <Card>
-          <Title>Why focus breaks</Title>
-          <Text>Hours lost before coding again, by type of message</Text>
+          <Title>How long focus lasts</Title>
+          <Text>Number of focus blocks by length in minutes</Text>
           <BarChart
-            className="mt-4 h-56" data={causes.map((c) => ({ label: c.label, "Hours lost": c.lost_hours }))}
-            index="label" categories={["Hours lost"]} colors={["focus"]}
-            layout="vertical" yAxisWidth={130} showLegend={false} barCategoryGap={14}
-            valueFormatter={(v) => `${v} h`}
+            className="mt-4 h-60" data={focus.data.lengths.map((l) => ({ label: l.label, "Focus blocks": l.blocks }))}
+            index="label" categories={["Focus blocks"]} colors={["focus"]} showLegend={false} yAxisWidth={36}
+            barCategoryGap="28%" valueFormatter={number}
           />
         </Card>
         <Card>
-          <Title>When focus breaks</Title>
-          <Text>Interruptions by hour of the day</Text>
+          <Title>What happened just before a pause</Title>
+          <Text>In the last 2 minutes. This shows what came first, not what caused it.</Text>
           <BarChart
-            className="mt-4 h-56"
-            data={interruptions.data.hours.map((h) => ({ hour: `${h.hour}:00`, Interruptions: h.interruptions }))}
-            index="hour" categories={["Interruptions"]} colors={["focus"]} showLegend={false} yAxisWidth={36}
-            barCategoryGap={6} valueFormatter={number}
+            className="mt-4 h-60" data={focus.data.reasons.map((r) => ({ label: r.label, Pauses: r.pauses }))}
+            index="label" categories={["Pauses"]} colors={["focus"]} layout="vertical" showLegend={false} yAxisWidth={150}
+            barCategoryGap="28%" valueFormatter={number}
           />
         </Card>
       </section>
 
-      <Card>
-        <Title>What if one type of message stopped interrupting?</Title>
-        <Text>An estimate. It joins the focus blocks that were separated only by that type of message.</Text>
-        <div className="overflow-x-auto">
-          <table className="mt-4 w-full text-left text-tremor-default">
-            <thead className="text-tremor-content">
-              <tr>
-                <th className="py-2 pr-4 font-medium">Message type</th>
-                {["Interruptions", "Average time to return", "Flow regained", "Tax would be"].map((h) => (
-                  <th key={h} className="whitespace-nowrap py-2 pl-4 text-right font-medium">{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-tremor-border">
-              {causes.map((c) => (
-                <tr key={c.cause}>
-                  <td className="whitespace-nowrap py-2.5 pr-4 font-medium">{c.label}</td>
-                  <td className="py-2.5 pl-4 text-right tabular-nums">{number(c.interruptions)}</td>
-                  <td className="py-2.5 pl-4 text-right tabular-nums">{Math.round(c.average_minutes)} min</td>
-                  <td className="py-2.5 pl-4 text-right tabular-nums">{hours(c.regained_flow_hours)}</td>
-                  <td className="py-2.5 pl-4 text-right tabular-nums">{percent(c.tax_without_percent)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+      <DayTimeline days={days.data} />
+
+      <Card className="p-6 sm:p-8">
+        <h2 className="max-w-3xl text-2xl font-semibold leading-snug">
+          {percent(s.disrupted_percent)} of developers say waiting for answers interrupts their work.
+        </h2>
+        <p className="mt-3 max-w-3xl text-tremor-default text-tremor-content">
+          {number(s.developers)} professional developers who answered this question. Source:{" "}
+          <Source href={KAGGLE}>Stack Overflow Developer Survey 2024, on Kaggle</Source>. These are different people from the ones above.
+        </p>
       </Card>
 
       <section className="grid gap-6 lg:grid-cols-2">
         <Card>
-          <Title>Similar output, different focus</Title>
-          <Text>Commits alone would not show the problem</Text>
-          <table className="mt-4 w-full text-left text-tremor-default">
-            <thead className="text-tremor-content">
-              <tr>
-                <th className="py-2 font-medium">Measure</th>
-                {teams.data.map((t) => (
-                  <th key={t.team} className="py-2 pl-4 text-right font-medium">{t.team}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-tremor-border">
-              {COMPARISON.map(([label, show]) => (
-                <tr key={label}>
-                  <td className="py-2.5">{label}</td>
-                  {teams.data!.map((t) => (
-                    <td key={t.team} className="py-2.5 pl-4 text-right font-medium tabular-nums">{show(t)}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <Title>More searching, more interruption</Title>
+          <Text>Share who feel interrupted, by minutes per day spent searching for answers</Text>
+          <BarChart
+            className="mt-4 h-60"
+            data={searching.map((r) => ({
+              label: r.answer.replace(" minutes a day", "").replace("Less than", "Under"),
+              "Feel interrupted": r.disrupted_percent,
+            }))}
+            index="label" categories={["Feel interrupted"]} colors={["focus"]} showLegend={false} yAxisWidth={44}
+            barCategoryGap="28%" minValue={0} maxValue={100} valueFormatter={percent}
+          />
         </Card>
         <Card>
-          <Title>Context-switching tax by week</Title>
-          <Text>Share of possible flow time that was lost. Lower is better.</Text>
-          <LineChart
-            className="mt-4 h-64" data={trend.data.map((w) => ({ ...w, week: shortDate(w.week) }))} index="week"
-            categories={["Team A", "Team B"]} colors={["team-a", "team-b"]} minValue={0} maxValue={100}
-            yAxisWidth={44} valueFormatter={percent}
+          <Title>What frustrates developers at work</Title>
+          <Text>Share who chose each problem. Several answers were allowed.</Text>
+          <BarChart
+            className="mt-4 h-60" data={survey.data.frustrations.map((r) => ({ label: r.item, "Chose this": r.percent }))}
+            index="label" categories={["Chose this"]} colors={["focus"]} layout="vertical" showLegend={false} yAxisWidth={190}
+            barCategoryGap="28%" valueFormatter={percent}
           />
         </Card>
       </section>
 
-      <DayTimeline info={info.data} />
-
-      <Text>
-        Tax = (possible flow − actual flow) ÷ possible flow. A flow block is {info.data.flow_block_minutes} or more minutes
-        of coding without a Slack message.
-      </Text>
+      <section className="grid gap-6 lg:grid-cols-2">
+        <Card>
+          <Title>Does the rule change the answer?</Title>
+          <Text>A focus block ends after a 5 minute pause. Longer limits give more flow, but it stays uncommon.</Text>
+          <Table
+            head={["Pause limit", "Blocks", "Typical", "60+ min", "90+ min"]}
+            rows={focus.data.rules.map((r) => [
+              `${r.pause_minutes} min`, number(r.blocks), `${Math.round(r.median_minutes)} min`, r.over_60, r.over_90,
+            ])}
+          />
+        </Card>
+        <Card>
+          <Title>How the data was cleaned</Title>
+          <Text>Visual Studio fires many commands by itself. Counting them would invent focus time.</Text>
+          <Table head={["Step", "Events"]} rows={focus.data.quality.map((q) => [q.step, number(q.events)])} />
+        </Card>
+      </section>
     </div>
   );
 }

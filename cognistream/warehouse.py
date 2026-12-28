@@ -6,7 +6,7 @@ import duckdb
 
 from . import config
 
-TABLES = ("events", "focus_blocks", "stretches")
+TABLES = ("events", "focus_blocks", "stretches", "switches", "rules", "quality", "survey")
 
 
 def db_path():
@@ -28,7 +28,6 @@ def load_duckdb() -> None:
     new = db_path().with_suffix(".new")
     new.unlink(missing_ok=True)
     with duckdb.connect(str(new), config={"memory_limit": "512MB", "threads": 2}) as db:
-        db.execute("SET TimeZone = 'UTC'")
         for table in TABLES:
             db.execute(f"CREATE TABLE {table} AS SELECT * FROM read_parquet(?)", [str(parquet_path(table))])
     for attempt in range(20):

@@ -8,21 +8,31 @@ import random
 import threading
 import time
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 
 import polars as pl
 
 from . import config
 from .flow import find_blocks, find_stretches
-from .mock_apis import IGNORE_CHANCE, MESSAGES_PER_DAY, RECOVERY_MIN
 
 DAY_START, DAY_END = 9 * 60 + 40, 18 * 60  # minutes after midnight
 MINUTES_PER_SECOND = 1
 MAX_JUMP = 5        # after a pause in watching, continue instead of rushing ahead
 FEED_LENGTH = 40
 COMMITS_PER_MINUTE = 3 / 420
-MIDNIGHT = datetime(2026, 1, 1, tzinfo=timezone.utc)  # any date works, only times are shown
+MIDNIGHT = datetime(2026, 1, 1)  # any date works, only times are shown
 TEAMS = ("Team A", "Team B")
+PEOPLE = [(name, "Team A") for name in ("Riya", "Arjun", "Meera", "Kabir", "Sana")] \
+    + [(name, "Team B") for name in ("Dev", "Isha", "Rohan", "Tara", "Vikram")]
+
+# Average number of messages per person and day. Team A gets more alerts ON PURPOSE.
+MESSAGES_PER_DAY = {
+    "Team A": {"ci_alert": 5.0, "direct_message": 1.3, "mention": 0.9, "jira_bot": 0.6},
+    "Team B": {"ci_alert": 0.6, "direct_message": 1.2, "mention": 0.9, "jira_bot": 0.5},
+}
+# (minimum, maximum) minutes before the developer is coding again
+RECOVERY_MIN = {"ci_alert": (8, 22), "direct_message": (8, 25), "mention": (6, 16), "jira_bot": (6, 14)}
+IGNORE_CHANCE = 0.10  # sometimes the developer does not react to a message
 
 
 @dataclass
@@ -41,9 +51,9 @@ class LiveDay:
         self.number = number
         self.now = DAY_START
         self.rng = random.Random(f"{config.SEED}-live-{number}")
-        self.workers = [Worker(p[0], p[1], self._plan()) for p in config.PEOPLE]
-        self.coding: list[tuple[str, str, int, int]] = []    # name, team, start, end
-        self.messages: list[tuple[str, str, int, str]] = []  # name, team, time, kind
+        self.workers = [Worker(name, team, self._plan()) for name, team in PEOPLE]
+        self.coding: list[tuple[str, int, int]] = []    # name, start, end
+        self.messages: list[tuple[str, int, str]] = []  # name, time, kind
         self.feed: list[dict] = []
         self.history: list[dict] = []
         self.pending_alerts: set[str] = set()
@@ -61,11 +71,11 @@ class LiveDay:
         del self.feed[FEED_LENGTH:]
 
     def _stop_coding(self, w: Worker) -> None:
-        self.coding.append((w.name, w.team, w.coding_from, self.now))
+        self.coding.append((w.name, w.coding_from, self.now))
         w.coding_from = None
 
     def _deliver(self, w: Worker, kind: str) -> None:
-        self.messages.append((w.name, w.team, self.now, kind))
+        self.messages.append((w.name, self.now, kind))
         label = config.INTERRUPTION_LABELS[kind]
         if w.coding_from is None:
             self._log(w, "Slack", f"{label} arrived while not coding")
@@ -109,12 +119,12 @@ class LiveDay:
         def at(minute):
             return MIDNIGHT + timedelta(minutes=minute)
 
-        still_open = [(w.name, w.team, w.coding_from, self.now) for w in self.workers if w.coding_from is not None]
-        rows = [(at(s), at(e), name, team, "coding") for name, team, s, e in self.coding + still_open]
-        rows += [(at(t), at(t), name, team, kind) for name, team, t, kind in self.messages]
-        utc = pl.Datetime("us", "UTC")
+        still_open = [(w.name, w.coding_from, self.now) for w in self.workers if w.coding_from is not None]
+        rows = [(at(s), at(e), name, "coding") for name, s, e in self.coding + still_open]
+        rows += [(at(t), at(t), name, kind) for name, t, kind in self.messages]
+        time = pl.Datetime("us")
         return pl.DataFrame(rows, orient="row", schema={
-            "event_time": utc, "end_time": utc, "developer": pl.String, "team": pl.String, "event_type": pl.String})
+            "event_time": time, "end_time": time, "developer": pl.String, "event_type": pl.String})
 
     def _status(self, w: Worker) -> dict:
         if w.coding_from is not None:
@@ -140,8 +150,8 @@ class LiveDay:
 
         def team(name):
             workers = [w for w in self.workers if w.team == name]
-            own = blocks.filter(pl.col("team") == name)
-            flow = stretches.filter(pl.col("team") == name)
+            in_team = pl.col("developer").is_in([w.name for w in workers])
+            own, flow = blocks.filter(in_team), stretches.filter(in_team)
             possible, actual = flow["possible_flow"].sum(), flow["actual_flow"].sum()
             # flow.py counts an interruption when the developer is back. Count open ones too,
             # so the number reacts immediately.

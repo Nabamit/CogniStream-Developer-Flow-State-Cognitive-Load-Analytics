@@ -13,7 +13,7 @@ export default function App() {
         <TabGroup index={tab} onIndexChange={setTab} className="w-auto">
           <TabList variant="solid">
             <Tab>Live</Tab>
-            <Tab>30-day report</Tab>
+            <Tab>Real-data report</Tab>
           </TabList>
         </TabGroup>
       </header>

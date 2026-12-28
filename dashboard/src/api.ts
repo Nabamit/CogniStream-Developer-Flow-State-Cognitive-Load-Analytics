@@ -1,43 +1,39 @@
 import { useEffect, useState } from "react";
 
-export type Team = "all" | "Team A" | "Team B";
-
-export interface Info {
-  first_day: string;
-  last_day: string;
-  days: string[];
-  flow_block_minutes: number;
-  developers: { name: string; team: string }[];
+export interface Focus {
+  summary: {
+    blocks: number;
+    developers: number;
+    days: number;
+    hours: number;
+    median_minutes: number;
+    longest_minutes: number;
+    flow_blocks: number;
+    pauses: number;
+    first_day: string;
+    last_day: string;
+    long_periods: number;
+    periods_with_flow: number;
+    switches: number;
+    switch_developers: number;
+    switch_seconds: number;
+  };
+  lengths: { label: string; blocks: number }[];
+  reasons: { reason: string; label: string; pauses: number; median_minutes: number }[];
+  rules: { pause_minutes: number; blocks: number; median_minutes: number; over_25: number; over_60: number; over_90: number }[];
+  quality: { step: string; events: number }[];
+  hours: { hour: number; pauses: number }[];
 }
-export interface Summary {
-  team: string;
-  commits: number;
-  coding_hours: number;
-  messages: number;
-  flow_blocks: number;
-  interruptions: number;
-  recovery_hours: number;
-  possible_flow_hours: number;
-  actual_flow_hours: number;
-  tax_percent: number;
+export interface Survey {
+  summary: { developers: number; disrupted_percent: number };
+  searching: { answer: string; developers: number; disrupted_percent: number }[];
+  frustrations: { item: string; percent: number }[];
 }
-export interface Cause {
-  cause: string;
-  label: string;
-  interruptions: number;
-  lost_hours: number;
-  average_minutes: number;
-  regained_flow_hours: number;
-  tax_without_percent: number;
-}
-export interface Interruptions {
-  causes: Cause[];
-  hours: { hour: number; interruptions: number }[];
-}
-export interface TrendWeek {
-  week: string;
-  "Team A": number | null;
-  "Team B": number | null;
+export interface Day {
+  developer: string;
+  day: string;
+  blocks: number;
+  minutes: number;
 }
 export interface Block {
   start_minute: number;
@@ -50,7 +46,6 @@ export interface Block {
 }
 export interface Timeline {
   developer: string;
-  team: string;
   day: string;
   blocks: Block[];
 }

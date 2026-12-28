@@ -1,23 +1,23 @@
 """Small cases where the right answer can be worked out by hand."""
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 
 import polars as pl
 import pytest
 
-from cognistream.flow import find_blocks, find_stretches
+from cognistream.flow import compare_rules, find_blocks, find_real_blocks, find_stretches, find_switches
 
-DAY = datetime(2026, 12, 1, 4, 30, tzinfo=timezone.utc)  # 10:00 in India
+DAY = datetime(2026, 12, 1, 10, 0)
 
 
 def events(coding, messages=(), developer="Riya"):
     """coding = [(start minute, end minute)], messages = [(minute, kind)]"""
-    rows = [(DAY + timedelta(minutes=s), DAY + timedelta(minutes=e), developer, "Team A", "coding")
+    rows = [(DAY + timedelta(minutes=s), DAY + timedelta(minutes=e), developer, "coding")
             for s, e in coding]
-    rows += [(DAY + timedelta(minutes=m), DAY + timedelta(minutes=m), developer, "Team A", kind)
+    rows += [(DAY + timedelta(minutes=m), DAY + timedelta(minutes=m), developer, kind)
              for m, kind in messages]
-    utc = pl.Datetime("us", "UTC")
+    time = pl.Datetime("us")
     return pl.DataFrame(rows, orient="row", schema={
-        "event_time": utc, "end_time": utc, "developer": pl.String, "team": pl.String, "event_type": pl.String})
+        "event_time": time, "end_time": time, "developer": pl.String, "event_type": pl.String})
 
 
 def minutes(blocks):
@@ -63,11 +63,49 @@ def test_developers_do_not_affect_each_other():
     assert minutes(blocks.filter(pl.col("developer") == "Arjun")) == [50, 50]
 
 
-def test_tax_and_what_if():
-    # 0-100 coding, alert, 20 lost, 120-160 coding, direct message, 10 lost, 170-200 coding
-    stretch = find_stretches(find_blocks(events(
-        [(0, 100), (120, 160), (170, 200)], [(100, "ci_alert"), (160, "direct_message")]))).row(0, named=True)
-    assert stretch["possible_flow"] == pytest.approx(200)
-    assert stretch["actual_flow"] == pytest.approx(100)           # only the first block is 90+
-    assert stretch["flow_without_ci_alert"] == pytest.approx(160)  # 100 + 20 + 40
-    assert stretch["flow_without_direct_message"] == pytest.approx(100)  # 40+10+30 = 80, still too short
+def test_possible_and_actual_flow():
+    # 0-100 coding, alert, 20 lost, 120-160 coding
+    stretch = find_stretches(find_blocks(events([(0, 100), (120, 160)], [(100, "ci_alert")]))).row(0, named=True)
+    assert stretch["possible_flow"] == pytest.approx(160)
+    assert stretch["actual_flow"] == pytest.approx(100)  # only the first block is 90+
+
+
+# --- Rules for the real data ---
+
+def work(*spans, extra=()):
+    """Activity every minute in each (start, end) span, plus extra (minute, type) events."""
+    points = [(m, "activity") for start, end in spans for m in range(start, end + 1)] + list(extra)
+    return pl.DataFrame([(DAY + timedelta(minutes=m), DAY + timedelta(minutes=m), "Developer 01", kind)
+                         for m, kind in points], orient="row", schema={
+        "event_time": pl.Datetime("us"), "end_time": pl.Datetime("us"), "developer": pl.String,
+        "event_type": pl.String})
+
+
+@pytest.mark.parametrize("extra, reason", [
+    ([], "no_signal"),
+    ([(30, "left_editor")], "left_editor"),
+    ([(29, "left_editor"), (30, "returned")], "no_signal"),   # came back before the pause
+    ([(29, "debugging")], "debugging"),
+    ([(29, "build_failed"), (30, "left_editor")], "failure"),  # the failure came first
+    ([(10, "build_failed")], "no_signal"),                     # too long ago
+])
+def test_reason_for_a_pause(extra, reason):
+    blocks = find_real_blocks(work((0, 30), (45, 60), extra=extra))
+    assert blocks["ended_by"].to_list() == [reason, "break"]
+    assert blocks["lost_minutes"].to_list() == [15, 0]
+
+
+def test_long_pause_is_a_break():
+    assert find_real_blocks(work((0, 30), (80, 100)))["ended_by"].to_list() == ["break", "break"]
+
+
+def test_switches_need_enough_window_data():
+    moves = [(m, "left_editor" if m % 2 else "returned") for m in range(1, 13)]
+    assert find_switches(work((0, 20), extra=moves))["away_minutes"].to_list() == [1] * 6
+    assert find_switches(work((0, 20), extra=moves[:4])).height == 0
+
+
+def test_compare_rules():
+    rules = compare_rules(work((0, 50), (58, 100)))
+    assert rules["blocks"].to_list() == [2, 1, 1]    # an 8 minute pause splits only under the 5 minute rule
+    assert rules["over_90"].to_list() == [0, 1, 1]

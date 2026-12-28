@@ -83,7 +83,7 @@ export default function Live() {
             <Title>Everyone's day so far</Title>
             <Text>Watch a bar turn dark when it reaches 90 minutes, or stop when a message arrives</Text>
           </div>
-          <LaneLegend />
+          <LaneLegend lost="Time lost after a message" />
         </div>
         <div className="mt-5 overflow-x-auto pb-1">
           <div className="min-w-[820px]">

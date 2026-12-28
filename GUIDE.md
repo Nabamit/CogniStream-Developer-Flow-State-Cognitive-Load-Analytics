@@ -11,12 +11,12 @@
 ```
 
 4. Open **http://127.0.0.1:8000** in your browser.
-   The **Live** tab starts playing immediately. The **30-day report** tab shows the full analysis.
+   The **Real-data report** tab shows the analysis. The **Live** tab plays a simulation.
 5. To stop, click the terminal and press **Ctrl + C**.
 
 You do not need Docker, internet or any account for this.
 
-To create the data again (about 5 seconds):
+To run the pipeline again (about 5 seconds, it uses the saved data):
 
 ```powershell
 .venv\Scripts\python -m cognistream.pipeline
@@ -52,7 +52,7 @@ npm --prefix dashboard ci
 npm --prefix dashboard run build
 ```
 
-**5. Create the data**
+**5. Fetch and process the data.** The first run fetches about 120 MB and takes about 3 minutes. No Kaggle account or key is needed. Later runs need no internet.
 
 ```powershell
 .venv\Scripts\python -m cognistream.pipeline
@@ -72,16 +72,16 @@ This project was tested with Python 3.11. If a library fails to install on a ver
 .venv\Scripts\python -m pytest -q
 ```
 
-You should see `23 passed`.
+You should see `41 passed`. The tests do not use the internet.
 
 ## Change something
 
 | I want to change | Do this |
 |---|---|
 | Flow rules, such as 90 minutes | Edit `cognistream/config.py`, run the pipeline, restart the API |
-| How many alerts each team gets | Edit `MESSAGES_PER_DAY` in `cognistream/mock_apis.py`, run the pipeline |
+| How many KaVE developers are used | Edit `KAVE_BUDGET_MB` in `cognistream/config.py`, delete `data/raw/kave`, run the pipeline |
+| How many alerts each team gets on the Live tab | Edit `MESSAGES_PER_DAY` in `cognistream/live.py`, restart the API |
 | Speed of the Live tab | Edit `MINUTES_PER_SECOND` in `cognistream/live.py` (whole numbers from 1 to 5), restart the API |
-| The dates | `.venv\Scripts\python -m cognistream.pipeline --end 2026-12-31 --days 60` |
 | The dashboard | Edit `dashboard/src`, then build it again (step 4 above) |
 
 While you edit the dashboard, you can see changes live. Keep the API running in one terminal, run this in a second one, and open http://localhost:5173
@@ -107,21 +107,23 @@ npm --prefix dashboard run dev
 
 **Before you begin:** open the Live tab, press Restart, and let it run for about 2 minutes while you introduce yourself.
 
-1. **Problem (1 min).** "Commits show output, not what blocks developers." Explain the Riya example from the README.
-2. **Live (1 min).** On the Live tab, point at the dark bars (flow blocks). Press **Send build alert to Team A**. Team A stops coding and the bars turn red, while Team B continues.
-3. **Pipeline (1 min).** Run the pipeline. Point at the four steps: extract, transform, flow, load.
-4. **Result (1 min).** Open the 30-day report on Team A and read the headline. Then show "Similar output, different focus": commits are close, but the tax is not.
-5. **Cause and fix (1 min).** Show "Why focus breaks", then the "What if" table. Switch to Team B to compare.
-6. **Method (1 min).** Show one developer's day and explain a flow block. Open `cognistream/flow.py`, then run the tests.
+1. **Problem (1 min).** "Commits show output, not what blocks developers." Explain the example from the README.
+2. **Real data (1 min).** Name the two sources: KaVE coding logs and the Stack Overflow survey from Kaggle. Open the **Real-data report** and read the headline.
+3. **Findings (1 min).** Show "How long focus lasts", then one real day. Then show the survey: 53% feel interrupted, and more searching goes with more interruption.
+4. **Data cleaning (1 min).** Show "How the data was cleaned". Explain the machine events: 22,000 commands in one minute cannot be a person. This is the strongest part of the analysis.
+5. **Live simulation (1 min).** Say that it is a simulation. Press **Send build alert to Team A** and watch the focus break.
+6. **Method (1 min).** Open `cognistream/flow.py`, explain a flow block, and run the tests.
 
-Say this clearly: *"This prototype uses simulated data with a known pattern. It proves that the method works. Real data can be connected later."*
+Say this clearly: *"The report uses real data from a small sample. The Live tab is a simulation that shows how the system would work in a company."*
 
 **Questions you may get**
 
-- *Is the Live tab real data?* No. It is a live simulation. The same rules process each event as it arrives, so a real source could replace the simulator later.
-- *Why not real data?* Real activity data is private. The project plan also asks for mock APIs.
-- *How do you know the result is correct?* The tests compare the logic with small cases calculated by hand, and we know which pattern was put into the data.
-- *Is this spying on developers?* No. It uses only event times and types, and the goal is to fix alert settings.
+- *Is the data real?* The report is. The Live tab is not, and the screen says so.
+- *Why only 12 developers?* The full KaVE archive is 3 GB. We took a random sample of about 100 MB, and the code can fetch more.
+- *Why is there no Slack analysis?* No public dataset has real coding times and Slack messages together. We did not invent it.
+- *Did a failed build cause the pause?* We cannot say. We only know what happened in the 2 minutes before.
+- *What if the 5 minute rule is wrong?* The dashboard shows 10 and 15 minutes too. Flow blocks become more common, but are still the minority.
+- *Is this spying on developers?* No. The data is anonymous, and we keep only event times and types.
 - *Why DuckDB?* It is columnar like ClickHouse but needs no server. The ClickHouse tables are included too.
 
 ## Optional: Airflow and ClickHouse for the review
@@ -135,7 +137,7 @@ Say this clearly: *"This prototype uses simulated data with a known pattern. It 
 docker compose up -d
 ```
 
-3. Open port **8080** from the **Ports** tab (keep it private). In Airflow, turn on `cognistream_daily` and press **Trigger**. All seven tasks should turn green.
+3. Open port **8080** from the **Ports** tab (keep it private). In Airflow, turn on `cognistream_daily` and press **Trigger**. All five tasks should turn green. The first run fetches about 120 MB.
 4. Run the review queries in ClickHouse:
 
 ```bash
@@ -148,8 +150,6 @@ docker compose exec -T clickhouse clickhouse-client --user cognistream --passwor
 docker compose down
 ```
 
-Airflow uses the last 30 days up to yesterday, so its numbers differ from the laptop demo. Query 4 uses dates in December 2026; change them if you run it much later.
-
 If a task fails, click it in Airflow and read **Logs**. If the services do not start, run `docker compose logs`.
 
 ## Problems and fixes
@@ -157,6 +157,8 @@ If a task fails, click it in Airflow and read **Logs**. If the services do not s
 | Problem | Fix |
 |---|---|
 | "No data yet" | Run the pipeline |
+| The report shows an error after an update | Stop the API with Ctrl + C, run the pipeline, start the API again |
+| "Kaggle could not be reached" | Check the internet and run the pipeline again |
 | The page says "Not Found" | Build the dashboard (step 4), then restart the API |
 | "Connection lost" on the Live tab | The API stopped. Start it again; the page reconnects by itself |
 | "The backend is not running" | Start the API and refresh the page |
