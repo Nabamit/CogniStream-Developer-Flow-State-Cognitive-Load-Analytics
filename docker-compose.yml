@@ -1,0 +1,32 @@
+# OPTIONAL: Airflow and ClickHouse for the project review.
+# Needs about 6 GB of free memory, so use an online machine, not an 8 GB laptop.
+# For demos only: there is no Airflow login and the password below is not secret.
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.8
+    environment:
+      CLICKHOUSE_USER: cognistream
+      CLICKHOUSE_PASSWORD: local-demo-only
+    ports: ["127.0.0.1:8123:8123"]
+    volumes:
+      - ./clickhouse/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+    mem_limit: 2g
+
+  airflow:
+    image: apache/airflow:3.1.5
+    command: standalone
+    depends_on: [clickhouse]
+    environment:
+      _PIP_ADDITIONAL_REQUIREMENTS: "polars==2.2.0 duckdb==2.0.1"
+      PYTHONPATH: /opt/cognistream
+      COGNISTREAM_DATA_DIR: /tmp/cognistream-data
+      CLICKHOUSE_URL: http://clickhouse:8123
+      CLICKHOUSE_USER: cognistream
+      CLICKHOUSE_PASSWORD: local-demo-only
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"
+    ports: ["127.0.0.1:8080:8080"]
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags:ro
+      - ./cognistream:/opt/cognistream/cognistream:ro
+    mem_limit: 4g

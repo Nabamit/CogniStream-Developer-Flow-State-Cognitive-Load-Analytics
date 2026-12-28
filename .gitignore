@@ -1,0 +1,6 @@
+.venv/
+node_modules/
+dashboard/dist/
+data/
+__pycache__/
+.pytest_cache/

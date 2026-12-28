@@ -1,0 +1,8 @@
+polars==2.2.0
+duckdb==2.0.1
+fastapi==0.170.0
+uvicorn==0.58.0
+tzdata==2026.6
+# Only needed to run the tests
+pytest==9.2.0
+httpx==0.29.0
